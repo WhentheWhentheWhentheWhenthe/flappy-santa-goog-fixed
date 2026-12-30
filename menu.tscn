@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c5septvkpj1vj"]
+
+[ext_resource type="AudioStream" uid="uid://d3mxc1k2s4p6j" path="res://flappy santa goog/track-9.mp3" id="1_e0svd"]
+[ext_resource type="Script" uid="uid://ngx7i35hqa83" path="res://flappy santa goog/button.gd" id="2_ung0v"]
+
+[node name="Node2D" type="Node2D" unique_id=121210321]
+position = Vector2(131, -167)
+
+[node name="Track9" type="AudioStreamPlayer2D" parent="." unique_id=568156900]
+position = Vector2(349, 399)
+stream = ExtResource("1_e0svd")
+autoplay = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=991685734]
+offset_left = 304.0
+offset_top = 321.0
+offset_right = 453.0
+offset_bottom = 353.0
+text = "flappy santa goog"
+
+[node name="Button" type="Button" parent="." unique_id=1391190033]
+offset_left = 229.0
+offset_top = 347.0
+offset_right = 498.0
+offset_bottom = 403.0
+text = "start"
+script = ExtResource("2_ung0v")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=610703418]
+position = Vector2(362, 357)
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

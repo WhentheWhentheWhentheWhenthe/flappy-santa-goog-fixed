@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d3guqbq3gnjmn"]
+
+[ext_resource type="PackedScene" uid="uid://rplvl21ics7k" path="res://flappy santa goog/player.tscn" id="1_1152d"]
+[ext_resource type="Script" uid="uid://d2xsvmu1c2sob" path="res://flappy santa goog/main.gd" id="1_xgtld"]
+[ext_resource type="Texture2D" uid="uid://damuahx3ux5b8" path="res://flappy santa goog/tilesetOpenGameBackground_1.png" id="2_5c1kx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtctx"]
+size = Vector2(875, 23)
+
+[node name="Node2D" type="Node2D" unique_id=1270773825]
+script = ExtResource("1_xgtld")
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1847631095]
+position = Vector2(283, 16)
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=102148481]
+position = Vector2(427.5, -1.5)
+shape = SubResource("RectangleShape2D_xtctx")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=818753962]
+position = Vector2(428, 614)
+shape = SubResource("RectangleShape2D_xtctx")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1526313791]
+repeat_size = Vector2(1152, 0)
+repeat_times = 20
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=1626963873]
+z_index = -1
+offset_left = 270.0
+offset_top = -5.0
+offset_right = 1432.0
+offset_bottom = 647.0
+texture = ExtResource("2_5c1kx")
+
+[node name="Player" parent="." unique_id=670066247 instance=ExtResource("1_1152d")]
+z_index = 2
